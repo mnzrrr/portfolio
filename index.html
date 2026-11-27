@@ -385,9 +385,10 @@
     opacity:0;transform:scale(.9);pointer-events:none;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
   .vp.paused .vp-big{opacity:1;transform:none;pointer-events:auto}
   .vp-big:hover{transform:scale(1.05)}
-  .vp-big.glassy,.arr.glassy,.count.glassy,.dots.glassy{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%),rgba(18,14,16,.42)}
-  /* small glass pieces: no drop shadow at all, only the glass edge */
-  .vp-big.glassy,.arr.glassy,.count.glassy,.dots.glassy{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.3)}
+  .vp-big.glassy,.arr.glassy,.count.glassy,.dots.glassy{background:rgba(28,24,26,.4)}
+  /* small glass pieces: one even tint and a thin rim all round; gradients and glints on a 44px circle read as something lying under it */
+  .vp-big.glassy,.arr.glassy,.count.glassy,.dots.glassy{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.34)}
+  .vp-big.glassy::before,.arr.glassy::before,.count.glassy::before,.dots.glassy::before{display:none}
   .vp-big svg{width:30px;height:30px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   .vp-bar{position:absolute;left:50%;bottom:14px;width:min(640px,calc(100% - 24px));height:44px;padding:0 8px 0 6px;border-radius:22px;
     display:flex;align-items:center;gap:8px;transform:translateX(-50%);transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
