@@ -316,20 +316,18 @@
   .icons.list .f-empty{padding:40px 0}
 
   .info-body{flex:1;min-height:0;overflow:auto;padding:72px 20px 20px;background:#fff}
-  .ihead{display:flex;align-items:center;gap:12px;padding:2px 0 12px}
-  .ihead img{width:48px;height:48px;object-fit:cover;border-radius:2px;flex:none}
-  .ihead b{display:block;font-size:14px;line-height:18px;font-weight:700}
-  .ihead span{display:block;font-size:13px;line-height:18px;font-weight:600;color:#3A3435}
+  .ihead{display:flex;align-items:center;gap:12px;padding:0 0 14px}
+  .ihead img{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+  .ihead b{display:block;font-size:15px;line-height:20px;font-weight:600;color:#1E1A1B}
+  .ihead span{display:block;font-size:13px;line-height:18px;color:#8A8384}
   .idesc{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#F6F3F3;font-size:14px;line-height:20px;color:#6E6667}
-  .info details{margin-top:4px}
-  .info summary{display:flex;align-items:center;gap:6px;padding:4px 0;font-weight:600;cursor:pointer;list-style:none;border-radius:4px}
-  .info summary::-webkit-details-marker{display:none}
-  .info summary::before{content:"";width:6px;height:6px;margin:0 3px 3px 2px;border-right:1.5px solid #8A8384;border-bottom:1.5px solid #8A8384;transform:rotate(-45deg);transition:transform var(--fast) var(--ease)}
-  .info details[open]>summary::before{transform:rotate(45deg)}
-  .info summary:focus-visible{outline:2px solid var(--win-accent);outline-offset:2px}
-  .irow{padding:4px 0 4px 18px}
-  .irow b{font-weight:600}
-  .ipreview{--h:calc(100svh - 360px);position:relative;width:min(100%,calc(var(--h) * 16 / 9));aspect-ratio:16/9;margin:10px auto 0;border-radius:12px;overflow:hidden;background:#000}
+  /* facts as an inset grouped list, the way current macOS settings and inspectors show them */
+  .irows{margin:0;padding:0 14px;border-radius:12px;background:#F5F3F3}
+  .irows div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px;font-size:13px;line-height:18px}
+  .irows div+div{border-top:1px solid rgba(0,0,0,.07)}
+  .irows dt{color:#8A8384}
+  .irows dd{margin:0;min-width:0;font-weight:500;color:#1E1A1B;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ipreview{--h:calc(100svh - 390px);position:relative;width:min(100%,calc(var(--h) * 16 / 9));aspect-ratio:16/9;margin:14px auto 0;border-radius:12px;overflow:hidden;background:#000}
   .ipreview.square{width:min(100%,var(--h));aspect-ratio:1/1}
   .ipreview.vertical{width:min(100%,calc(var(--h) * 9 / 16));aspect-ratio:9/16}
   .ipreview iframe,.ipreview video,.ipreview img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
@@ -441,7 +439,7 @@
     .icons.list .list-head{grid-template-columns:38px 1fr 110px}
     .icons.list .icon .kd{width:110px}
     .pathbar{padding:0 16px}
-    .ipreview{--h:calc(100svh - 290px)}
+    .ipreview{--h:calc(100svh - 320px)}
     .info-body{padding:68px 14px 16px}
     .info{border-radius:16px}
     .vp-bar{bottom:8px;height:40px;gap:4px;padding:0 6px 0 4px;width:calc(100% - 16px)}
@@ -1118,8 +1116,8 @@ function openInfo(p, f, opener){
   $("#infoBody").innerHTML = `
     <div class="ihead"><img src="${esc(cover(p))}" alt=""><div><b>${esc(p.title)}</b><span>${esc(p.category)}</span></div></div>
     ${p.description ? `<p class="idesc">${esc(p.description)}</p>` : ""}
-    <details open><summary>Details:</summary><div class="irow">Type: <b>${esc(f.name)} &gt; ${esc(p.category)}</b></div></details>
-    <details open><summary>Preview:</summary><div class="ipreview ${kind}" id="preview"></div></details>`;
+    <dl class="irows"><div><dt>Folder</dt><dd>${esc(f.name)}</dd></div><div><dt>Format</dt><dd>${p.images && p.images.length ? (p.images.length > 1 ? p.images.length + " images" : "Image") : "Video"}</dd></div><div><dt>Aspect ratio</dt><dd>${p.vertical ? "9:16" : p.square ? "1:1" : "16:9"}</dd></div></dl>
+    <div class="ipreview ${kind}" id="preview"></div>`;
   const preview = $("#preview");
   infoGallery = null; infoPlayer = null;
   if (p.images && p.images.length) infoGallery = gallery(preview, p.images, 0, p.title);
