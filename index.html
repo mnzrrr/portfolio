@@ -41,7 +41,7 @@
     --btn-hover:#fff;
     --ghost-bg:rgba(26,21,22,.8);
     --glow:rgba(110,11,26,.34);
-    --scrim:rgba(8,6,7,.74);
+    --scrim:rgba(8,6,7,.6);
     --win-accent:#B3263A;
     --f1:#A3313F;--f2:#7C1C2B;--f3:#5E1220;--f-edge:rgba(255,220,224,.35);
     --f-shadow:rgba(0,0,0,.5);
@@ -75,7 +75,7 @@
     --btn-hover:#432A75;
     --ghost-bg:rgba(255,255,255,.8);
     --glow:rgba(124,84,200,.16);
-    --scrim:rgba(38,22,70,.56);
+    --scrim:rgba(38,22,70,.42);
     --win-accent:#5B3A9E;
     --f1:#8C6BCB;--f2:#5F3F9F;--f3:#452A7C;--f-edge:rgba(240,232,255,.5);
     --f-shadow:rgba(46,26,84,.2);
@@ -235,7 +235,10 @@
   footer a:hover{color:var(--text)}
 
   /* WINDOWS — a Finder window for the folder, a Get Info window for the work */
-  /* the page behind is only dimmed, not blurred: a full-screen backdrop blur under playing video makes Chrome show layer seams as lines */
+  /* the page behind is blurred with filter on the page itself, not backdrop-filter: it stays static while video plays,
+     so Chrome renders the blur once instead of re-sampling the backdrop every frame (that showed layer seams as lines) */
+  main,.nav,footer{transition:filter 220ms var(--ease)}
+  body.desk-open main,body.desk-open .nav,body.desk-open footer{filter:blur(8px)}
   .desk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s 200ms}
   .desk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scrim);opacity:0;transition:opacity 200ms var(--ease)}
   .desk.open{visibility:visible;pointer-events:auto;transition:none}
@@ -1012,7 +1015,7 @@ function openFolder(f, opener){
     `<button class="icon" data-i="${i}"><span class="ic"><img src="${esc(cover(p))}" alt="" loading="lazy"></span><span>${esc(p.title)}</span></button>`).join("");
   $("#icons").onclick = e => { const b = e.target.closest(".icon"); if (b) openInfo(f.items[+b.dataset.i], f, b); };
   desk.classList.add("open"); desk.setAttribute("aria-hidden", "false");
-  finder.classList.add("show"); main.inert = true; document.body.style.overflow = "hidden";
+  finder.classList.add("show"); main.inert = true; document.body.style.overflow = "hidden"; document.body.classList.add("desk-open");
   $("#icons .icon")?.focus();
 }
 
@@ -1045,7 +1048,7 @@ function closeInfo(){
 function closeFolder(){
   if (info.classList.contains("show")) closeInfo();
   finder.classList.remove("show"); desk.classList.remove("open"); desk.setAttribute("aria-hidden", "true");
-  main.inert = false; document.body.style.overflow = "";
+  main.inert = false; document.body.style.overflow = ""; document.body.classList.remove("desk-open");
   quietFocus(folderOpener);
 }
 const closeTop = () => info.classList.contains("show") ? closeInfo() : closeFolder();
