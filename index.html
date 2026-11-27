@@ -370,7 +370,7 @@
   :root:not([data-theme="light"]) .irows dt{color:#8C8280}
   :root:not([data-theme="light"]) .irows dd{color:#F0E9E7}
   /* VIDEO PLAYER — QuickTime-style: the picture edge to edge, a liquid-glass control bar floating over it */
-  .vp{position:absolute;inset:0;background:#000;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .vp{position:absolute;inset:0;container-type:inline-size;background:#000;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   .vp:focus-visible{outline:none}
   .vp.idle{cursor:none}
   .glassy{position:relative;isolation:isolate;color:#fff;
@@ -418,6 +418,9 @@
   .vp.fs{border-radius:0}
   .vp.fs .vp-bar{bottom:28px;width:min(760px,calc(100% - 48px))}
   @media (hover:none){.vp-vol input{display:none}}
+  /* narrow players (vertical videos on a low screen): drop the least useful parts so the scrubber keeps its room */
+  @container (max-width:360px){.vp-rem{display:none}.vp-vol input{display:none}.vp-bar{gap:4px;padding:0 6px 0 4px;width:calc(100% - 16px);bottom:8px}}
+  @container (max-width:250px){.vp-cur{display:none}.vp-big{width:60px;height:60px;margin:-30px 0 0 -30px}}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   @media (max-width:1024px){
@@ -602,7 +605,7 @@ const CONFIG = {
 const PROJECTS = [
   { title: "Alabaster Watch Concept", category: "3D Product", folder: "3D motion",
     description: "",
-    video: { type: "vimeo", src: "https://vimeo.com/1174177238" }, thumb: "assets/img/posters/alabaster.jpg" },
+    video: { type: "file", src: "https://media.digibug.eu/alabaster%20waw.mp4" }, thumb: "assets/img/posters/alabaster.jpg" },
   { title: "Recarve Trailer", category: "Motion Design", folder: "2D motion",
     description: "",
     video: { type: "file", src: "https://media.digibug.eu/RecarveTrailer.mp4" }, thumb: "assets/img/posters/recarve-trailer.jpg" },
@@ -617,10 +620,13 @@ const PROJECTS = [
     images: ["assets/img/perfume-1.jpg", "assets/img/perfume-2.jpg"], square: true },
   { title: "FIFA World Cup 2026", category: "3D Animation", folder: "3D motion",
     description: "A small 3D animation in honor of the FIFA World Cup.",
-    video: { type: "vimeo", src: "https://vimeo.com/1237770645" }, thumb: "assets/img/posters/fifa-cup.jpg", vertical: true },
+    video: { type: "file", src: "https://media.digibug.eu/2%20lines%20balls%20w%20music.mp4" }, thumb: "assets/img/posters/fifa-cup.jpg", vertical: true },
   { title: "FIFA 2026 Trionda Ball Loop", category: "3D Animation", folder: "3D motion",
     description: "A small 3D animation dedicated to the FIFA World Cup.",
-    video: { type: "vimeo", src: "https://vimeo.com/1237770995" }, thumb: "assets/img/posters/fifa-ball.jpg", vertical: true }
+    video: { type: "file", src: "https://media.digibug.eu/BALLS%20w%20music.mp4" }, thumb: "assets/img/posters/fifa-ball.jpg", vertical: true },
+  { title: "Telega", category: "3D Animation", folder: "3D motion",
+    description: "",
+    video: { type: "file", src: "https://media.digibug.eu/telega_clean.mp4" }, thumb: "assets/img/posters/telega.jpg", ratio: "10/13" }
 ];
 /* ======================= конец блока настроек ======================== */
 
@@ -1146,13 +1152,14 @@ function openFolder(f, opener){
 function openInfo(p, f, opener){
   iconOpener = opener;
   const kind = p.vertical ? "vertical" : p.square ? "square" : "";
-  info.style.setProperty("--w", p.vertical ? "560px" : p.square ? "680px" : "820px");
+  const ar = p.ratio ? p.ratio.split("/").map(Number) : null;   // e.g. "10/13" for a frame that is neither 16:9, 9:16 nor square
+  info.style.setProperty("--w", p.vertical ? "560px" : p.square ? "680px" : ar && ar[0] < ar[1] ? "620px" : "820px");
   $("#infoTitle").textContent = `Information about: ${p.title}`;
   $("#infoBody").innerHTML = `
     <div class="ihead"><img src="${esc(cover(p))}" alt=""><div><b>${esc(p.title)}</b><span>${esc(p.category)}</span></div></div>
     ${p.description ? `<p class="idesc">${esc(p.description)}</p>` : ""}
-    <dl class="irows"><div><dt>Folder</dt><dd>${esc(f.name)}</dd></div><div><dt>Format</dt><dd>${p.images && p.images.length ? (p.images.length > 1 ? p.images.length + " images" : "Image") : "Video"}</dd></div><div><dt>Aspect ratio</dt><dd>${p.vertical ? "9:16" : p.square ? "1:1" : "16:9"}</dd></div></dl>
-    <div class="ipreview ${kind}" id="preview"></div>`;
+    <dl class="irows"><div><dt>Folder</dt><dd>${esc(f.name)}</dd></div><div><dt>Format</dt><dd>${p.images && p.images.length ? (p.images.length > 1 ? p.images.length + " images" : "Image") : "Video"}</dd></div><div><dt>Aspect ratio</dt><dd>${p.ratio ? p.ratio.replace("/", ":") : p.vertical ? "9:16" : p.square ? "1:1" : "16:9"}</dd></div></dl>
+    <div class="ipreview ${kind}" id="preview"${ar ? ` style="aspect-ratio:${ar[0]}/${ar[1]};width:min(100%,calc(var(--h) * ${ar[0]} / ${ar[1]}))"` : ""}></div>`;
   const preview = $("#preview");
   infoGallery = null; infoPlayer = null;
   if (p.images && p.images.length) infoGallery = gallery(preview, p.images, 0, p.title);
