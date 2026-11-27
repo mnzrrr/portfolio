@@ -235,9 +235,11 @@
   footer a:hover{color:var(--text)}
 
   /* WINDOWS — a Finder window for the folder, a Get Info window for the work */
-  .desk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--scrim);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease)}
-  .desk.open{opacity:1;pointer-events:auto}
+  /* the dimmed, blurred backdrop is its own layer, so the player glass is never nested inside another backdrop blur (Chrome draws seams then) */
+  .desk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s 200ms}
+  .desk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scrim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity 200ms var(--ease)}
+  .desk.open{visibility:visible;pointer-events:auto;transition:none}
+  .desk.open::before{opacity:1}
   .win{grid-area:1/1;display:none;flex-direction:column;max-height:calc(100svh - 48px);background:#EEE9E8;color:#1E1A1B;border-radius:12px;overflow:hidden;
     font:400 13px/18px var(--sans);box-shadow:0 0 0 .5px rgba(0,0,0,.5),inset 0 0 0 .5px rgba(255,255,255,.6),0 32px 80px rgba(0,0,0,.6);
     animation:winIn 220ms var(--ease)}
