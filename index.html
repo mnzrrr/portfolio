@@ -192,14 +192,16 @@
   /* GALLERY */
   .gallery .slide{opacity:0;transition:opacity 400ms var(--ease)}
   .gallery .slide.on{opacity:1}
-  .arr{position:absolute;top:50%;z-index:5;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(12,10,10,.6);display:grid;place-items:center;transition:background-color var(--fast) var(--ease)}
-  .arr:hover{background:rgba(90,20,32,.9)}
-  .arr svg{width:16px;height:16px;stroke:#F0E9E7;stroke-width:1.5;fill:none}
+  /* gallery controls share the player's glass: round arrows, a counter and a page control in capsules */
+  .arr{position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;transition:transform var(--fast) var(--ease)}
+  .arr:hover{transform:scale(1.06)}
+  .arr svg{width:18px;height:18px;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+  .arr:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .arr.prev{left:12px}.arr.next{right:12px}
-  .dots{position:absolute;left:50%;bottom:16px;z-index:5;transform:translateX(-50%);display:flex;gap:6px}
-  .dots i{width:16px;height:2px;border-radius:1px;background:rgba(240,233,231,.4);transition:background-color var(--fast) var(--ease)}
-  .dots i.on{background:#F0E9E7}
-  .count{position:absolute;top:12px;left:12px;z-index:5;font:400 12px/16px var(--mono);color:rgba(240,233,231,.8);font-variant-numeric:tabular-nums}
+  .dots{position:absolute;left:50%;bottom:14px;z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);transition:width 250ms var(--ease),background-color var(--fast) var(--ease)}
+  .dots i.on{width:16px;background:#fff}
+  .count{position:absolute;top:12px;left:12px;z-index:5;padding:4px 10px;border-radius:12px;font:500 12px/16px var(--sans);color:#fff;font-variant-numeric:tabular-nums}
 
   /* 3D / MOTION — the skills set as type, no containers */
   .skills{padding:120px 0 128px}
@@ -373,7 +375,7 @@
   .vp{position:absolute;inset:0;container-type:inline-size;background:#000;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   .vp:focus-visible{outline:none}
   .vp.idle{cursor:none}
-  .glassy{position:relative;isolation:isolate;color:#fff;
+  .glassy{isolation:isolate;color:#fff;
     background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1)),rgba(26,22,24,.3);
     -webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.04);backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.35)}
@@ -383,7 +385,7 @@
     opacity:0;transform:scale(.9);pointer-events:none;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
   .vp.paused .vp-big{opacity:1;transform:none;pointer-events:auto}
   .vp-big:hover{transform:scale(1.05)}
-  .vp-big.glassy{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%),rgba(18,14,16,.42)}
+  .vp-big.glassy,.arr.glassy,.count.glassy,.dots.glassy{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%),rgba(18,14,16,.42)}
   .vp-big svg{width:30px;height:30px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   .vp-bar{position:absolute;left:50%;bottom:14px;width:min(640px,calc(100% - 24px));height:44px;padding:0 8px 0 6px;border-radius:22px;
     display:flex;align-items:center;gap:8px;transform:translateX(-50%);transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
@@ -397,7 +399,7 @@
   .vp.muted .i-vol{display:none}.vp.muted .i-mute{display:block}
   .vp.fs .i-grow{display:none}.vp.fs .i-shrink{display:block}
   .vp.ended .vp-big .i-play{display:none}.vp.ended .vp-big .i-replay{display:block}
-  .vp-t{flex:none;min-width:36px;font:500 11px/1 var(--mono);color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;text-align:center}
+  .vp-t{flex:none;min-width:38px;font:500 12px/1 var(--sans);color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;text-align:center}
   .vp-scrub{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none;border-radius:6px}
   .vp-scrub i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;transform-origin:left;transition:height 150ms var(--ease),margin 150ms var(--ease)}
   .vp-track{background:rgba(255,255,255,.22)}
@@ -406,7 +408,7 @@
   .vp-scrub:hover i,.vp-scrub.drag i{height:6px;margin-top:-3px}
   .vp-knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transform:scale(0);transition:transform 150ms var(--ease)}
   .vp-scrub:hover .vp-knob,.vp-scrub.drag .vp-knob,.vp-scrub:focus-visible .vp-knob{transform:scale(1)}
-  .vp-tip{position:absolute;bottom:30px;padding:4px 8px;border-radius:8px;font:500 11px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+  .vp-tip{position:absolute;bottom:30px;padding:4px 8px;border-radius:8px;font:500 12px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;
     transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity 150ms var(--ease)}
   .vp-scrub:hover .vp-tip,.vp-scrub.drag .vp-tip{opacity:1}
   .vp-vol{display:flex;align-items:center}
@@ -481,7 +483,7 @@
     .info-body{padding:68px 14px 16px}
     .info{border-radius:16px}
     .vp-bar{bottom:8px;height:40px;gap:4px;padding:0 6px 0 4px;width:calc(100% - 16px)}
-    .vp-t{min-width:30px;font-size:10px}
+    .vp-t{min-width:32px;font-size:11px}
     .vp-big{width:64px;height:64px;margin:-32px 0 0 -32px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -1008,8 +1010,8 @@ function gallery(root, images, start = 0, alt = ""){
   root.classList.add("gallery");
   root.insertAdjacentHTML("beforeend",
     images.map((src, i) => `<img class="slide${i === start ? " on" : ""}" src="${esc(src)}" alt="${esc(alt)}, image ${i + 1}" ${i ? 'loading="lazy"' : ""}>`).join("") +
-    (images.length > 1 ? `<button class="arr prev" aria-label="Previous image">${ARR("prev")}</button><button class="arr next" aria-label="Next image">${ARR("next")}</button>
-     <span class="count"></span><div class="dots">${images.map(() => "<i></i>").join("")}</div>` : ""));
+    (images.length > 1 ? `<button class="arr prev glassy" aria-label="Previous image">${ARR("prev")}</button><button class="arr next glassy" aria-label="Next image">${ARR("next")}</button>
+     <span class="count glassy"></span><div class="dots glassy">${images.map(() => "<i></i>").join("")}</div>` : ""));
   let idx = start;
   const slides = root.querySelectorAll(".slide"), dots = root.querySelectorAll(".dots i"), count = root.querySelector(".count");
   const go = n => {
