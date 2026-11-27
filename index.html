@@ -96,6 +96,8 @@
 
   /* NAV */
   .nav{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);border-bottom:1px solid transparent;transition:background-color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+  .nav::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 20%,transparent);opacity:.8;transition:opacity var(--fast) var(--ease)}
+  .nav.scrolled::before{opacity:0}
   .nav.scrolled{background:var(--nav-bg);border-bottom-color:var(--line)}
   .nav .logo{font-size:16px;font-weight:600;line-height:1;white-space:nowrap}
   .nav nav{display:flex;align-items:center;gap:4px}
@@ -218,7 +220,8 @@
   .about .body{grid-column:6 / -1}
   .about p{font-size:32px;line-height:44px;letter-spacing:-.02em;max-width:30ch;text-wrap:pretty}
   .tools{display:flex;flex-wrap:wrap;margin-top:48px;list-style:none;font:400 13px/20px var(--mono);color:var(--muted)}
-  .tools li+li::before{content:"/";margin:0 12px;color:var(--line-strong)}
+  .tools{margin-left:-28px;overflow:hidden}   /* every item carries its slash; the one that starts a line hides in this margin */
+  .tools li::before{content:"/";display:inline-block;width:28px;text-align:center;color:var(--line-strong)}
 
   /* CONTACT — the quiet ending, lit from below like the hero */
   .contact{padding:160px 0 144px;border-top:1px solid var(--line);
@@ -581,12 +584,13 @@
 /* =====================================================================
    ✏️  РЕДАКТИРУЙ ТОЛЬКО ЭТОТ БЛОК — всё остальное соберётся само
    ---------------------------------------------------------------------
-   video:  { type: "vimeo",   src: "https://vimeo.com/123456789" }
+   video:  { type: "file",    src: "https://media.digibug.eu/имя.mp4" }  — видео из Cloudflare R2 в нашем плеере
+                                                                         (пробелы в имени файла пиши как %20)
+           { type: "vimeo",   src: "https://vimeo.com/123456789" }
            { type: "youtube", src: "https://youtu.be/XXXXXXXXXXX" }
-           { type: "mp4",     src: "assets/video/file.mp4" }
    images: ["assets/img/a.jpg", "assets/img/b.jpg"]  — галерея со стрелками
-   thumb:  обложка работы (для Vimeo подтягивается сама, если пусто)
-   vertical: true — вертикальное видео 9:16 · square: true — квадрат
+   thumb:  обложка работы (обязательна для видео; у галереи берётся первая картинка)
+   vertical: true — вертикальное 9:16 · square: true — квадрат · ratio: "10/13" — любые другие пропорции
    folder: в какой папке лежит работа. Новая папка — добавь имя в CONFIG.folders
    ===================================================================== */
 const CONFIG = {
@@ -749,7 +753,8 @@ $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
 
 /* ---------------- ASCII hero ---------------- */
 (function asciiHero(){
-  const hero = $("#top"), cv = $("#ascii"), space = $("#artSpace"), ctx = cv.getContext("2d");
+  const hero = $("#top"), cv = $("#ascii"), space = $("#artSpace"), heroText = $(".hero-text"), ctx = cv.getContext("2d");
+  let tx0 = 0, tx1 = 0, ty0 = 0, ty1 = 0;
   const ROWS = ART.length, COLS = Math.max(...ART.map(r => r.length));
   const FIELD_GLYPHS = "0008888SS$#%&3569";
   const HEAVY = "8$#&@0", LIGHT = "0S5o:";
@@ -778,6 +783,8 @@ $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
     const r = space.getBoundingClientRect(), hr = hero.getBoundingClientRect();
     ox = r.left - hr.left + (r.width - COLS * cw) / 2;
     oy = r.top - hr.top;
+    const t = heroText.getBoundingClientRect();
+    tx0 = t.left - hr.left - 24; tx1 = t.right - hr.left + 24; ty0 = t.top - hr.top - 8; ty1 = t.bottom - hr.top + 8;
   }
 
   function build(){
@@ -824,7 +831,7 @@ $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
     for (const f of field){
       if (!reduceMotion && Math.random() < .004) f.g = pick(FIELD_GLYPHS);
       const tw = reduceMotion ? 1 : .55 + .45 * Math.sin(now / 1000 * f.s + f.p);
-      const dim = f.x > bx0 && f.x < bx1 && f.y > by0 && f.y < by1 ? .35 : 1;
+      const dim = f.x > bx0 && f.x < bx1 && f.y > by0 && f.y < by1 ? .35 : f.x > tx0 && f.x < tx1 && f.y > ty0 && f.y < ty1 ? .1 : 1;
       ctx.globalAlpha = f.a * tw * intro * dim * fieldK;
       ctx.fillText(f.g, f.x, f.y);
     }
@@ -887,8 +894,8 @@ $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
 function embed(v){
   if (!v || !v.src) return `<div class="empty">Add a video link for this project in PROJECTS</div>`;
   const src = v.src.trim();
-  if (v.type === "youtube") return `<iframe src="https://www.youtube.com/embed/${esc(ytId(src) || src)}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  if (v.type === "vimeo") return `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(src) || src)}?autoplay=1&title=0&byline=0&portrait=0&badge=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  if (v.type === "youtube") return `<iframe src="https://www.youtube.com/embed/${esc(ytId(src) || src)}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture"></iframe>`;
+  if (v.type === "vimeo") return `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(src) || src)}?autoplay=1&title=0&byline=0&portrait=0&badge=0" allow="autoplay; fullscreen; picture-in-picture"></iframe>`;
   return playerHTML(src);
 }
 
@@ -1050,7 +1057,7 @@ const folders = folderNames.map(name => ({ name, items: PROJECTS.filter(p => p.f
 $("#folders").innerHTML = folders.map((f, i) => {
   const peeks = f.items.flatMap(p => p.images && p.images.length ? p.images : [cover(p)]).filter(Boolean).slice(0, 3);
   return `<button class="folder" data-i="${i}" aria-label="Open folder ${esc(f.name)}, ${plural(f.items.length)}">
-    <span class="fold">${FOLDER_BACK}<span class="peeks">${peeks.map(src => `<span class="peek" style="background-image:url('${esc(src)}')"></span>`).join("")}</span><span class="fold-front"></span></span>
+    <span class="fold">${FOLDER_BACK.replace('id="fb"', `id="fb${i}"`).replace('url(#fb)', `url(#fb${i})`)}<span class="peeks">${peeks.map(src => `<span class="peek" style="background-image:url('${esc(src)}')"></span>`).join("")}</span><span class="fold-front"></span></span>
     <span class="folder-label"><b>${esc(f.name)}</b><span class="mono">${plural(f.items.length)}</span></span>
   </button>`;
 }).join("");
@@ -1094,8 +1101,6 @@ document.querySelectorAll(".folder").forEach(el => {
   el.addEventListener("contextmenu", e => { if (armed || e.pointerType === "touch") e.preventDefault(); });
 });
 
-/* ---------------- nav: solid bar once the hero scrolls away ---------------- */
-const nav = $(".nav");
 /* ---------------- theme ---------------- */
 (function theme(){
   const btn = $("#theme"), root = document.documentElement;
@@ -1110,6 +1115,8 @@ const nav = $(".nav");
   });
 })();
 
+/* ---------------- nav: solid bar once the hero scrolls away ---------------- */
+const nav = $(".nav");
 const onScroll = () => nav.classList.toggle("scrolled", scrollY > 24);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
