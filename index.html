@@ -158,8 +158,9 @@
   .folder:focus-visible{outline:2px solid var(--accent);outline-offset:12px}
   .folder.quiet,.icon.quiet{outline:none!important}
   .folder.quiet:not(:hover) .peek{transform:rotate(var(--r))}
-  .icon.quiet:not(:hover){background:none!important}
-  .icon.quiet span{background:none!important;color:#1E1A1B!important}
+  .icon.quiet:not(:hover) .ic,.icons.list .icon.quiet:not(:hover){background:none!important}
+  .icon.quiet .nm,.icon.quiet .kd{background:none!important;color:#1E1A1B!important}
+  .icons.list .icon.quiet .kd{color:#8A8384!important}
   .folder.dragging{z-index:5;cursor:grabbing}
   .fold{position:relative;width:100%;aspect-ratio:5/4;transition:transform 250ms var(--ease)}
   .folder.dragging .fold,.folder.lifted .fold{transform:scale(1.04)}
@@ -237,8 +238,8 @@
   /* WINDOWS — a Finder window for the folder, a Get Info window for the work */
   /* the page behind is blurred with filter on the page itself, not backdrop-filter: it stays static while video plays,
      so Chrome renders the blur once instead of re-sampling the backdrop every frame (that showed layer seams as lines) */
-  main,.nav,footer{transition:filter 220ms var(--ease)}
-  body.desk-open main,body.desk-open .nav,body.desk-open footer{filter:blur(8px)}
+  main,.nav,body>footer{transition:filter 220ms var(--ease)}
+  body.desk-open main,body.desk-open .nav,body.desk-open>footer{filter:blur(8px)}
   .desk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s 200ms}
   .desk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scrim);opacity:0;transition:opacity 200ms var(--ease)}
   .desk.open{visibility:visible;pointer-events:auto;transition:none}
@@ -262,14 +263,59 @@
   .wtitle{min-width:0;font-size:13px;line-height:18px;font-weight:600;color:#2B2627;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wtitle.center{position:absolute;left:88px;right:88px;text-align:center}
 
-  .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:24px 12px;padding:28px 20px;overflow:auto;background:#F7F4F3}
-  .icon{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 6px;border-radius:8px;text-align:center;cursor:pointer}
-  .icon .ic{display:grid;place-items:center;width:100%;height:132px}
-  .icon img{max-width:100%;max-height:132px;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.15)}
-  .icon span{max-width:100%;padding:1px 6px;border-radius:4px;font-size:12px;line-height:16px;color:#1E1A1B}
-  .icon:hover{background:rgba(0,0,0,.05)}
-  .icon:focus-visible{outline:none;background:rgba(0,0,0,.07)}
-  .icon:focus-visible span,.icon:active span{background:var(--win-accent);color:#fff}
+  /* FINDER — macOS 26: one white surface, the toolbar floats over the content as glass capsules, no sidebar */
+  .finder{position:relative;width:min(900px,100%);min-height:min(440px,calc(100svh - 48px));border-radius:18px;background:#fff}
+  .toolbar{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:12px;height:60px;padding:0 12px 0 18px;
+    background:linear-gradient(#fff 35%,rgba(255,255,255,.85) 70%,rgba(255,255,255,0))}
+  .tb-glass{display:flex;align-items:center;flex:none;height:36px;padding:0 2px;border-radius:18px;
+    background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 2px 10px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.95)}
+  .tb-btn{flex:none;width:36px;height:32px;border-radius:16px;display:grid;place-items:center;color:#3C3637;transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease)}
+  .tb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tb-btn:hover:not(:disabled){background:rgba(0,0,0,.06)}
+  .tb-btn:disabled{color:#C4BEBF;cursor:default}
+  .tb-btn[aria-pressed="true"]{background:rgba(0,0,0,.09);color:#1E1A1B}
+  .tb-btn:focus-visible{outline:2px solid var(--win-accent);outline-offset:1px}
+  .finder .wtitle{flex:1;font-size:15px;line-height:20px;font-weight:600;color:#1E1A1B}
+  .tb-search input{width:0;height:32px;padding:0;border:0;outline:0;background:none;font:400 13px/18px var(--sans);color:#1E1A1B;transition:width 250ms var(--ease),padding 250ms var(--ease)}
+  .tb-search.open input{width:168px;padding:0 12px 0 0}
+  .tb-search input::placeholder{color:#8A8384}
+  .tb-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .pathbar{position:absolute;inset:auto 0 0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;height:34px;padding:0 18px;
+    font-size:11px;line-height:16px;color:#8A8384;background:linear-gradient(rgba(255,255,255,0),#fff 45%);pointer-events:none}
+  .pathbar .path{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
+  .pathbar svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+  .pathbar b{font-weight:500;color:#3C3637}
+
+  .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start;gap:20px 8px;padding:76px 24px 52px;overflow:auto;background:#fff}
+  .finder .icons{flex:1;min-height:0}
+  .icon{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;border-radius:10px}
+  .icon .ic{display:grid;place-items:center;width:100%;height:120px;padding:7px;border-radius:12px;transition:background-color var(--fast) var(--ease)}
+  .icon img{max-width:100%;max-height:106px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.12)}
+  .icon .nm{max-width:100%;padding:2px 7px;border-radius:6px;font-size:12px;line-height:16px;color:#1E1A1B;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .icon .kd{display:none}
+  .icon:hover .ic{background:rgba(0,0,0,.05)}
+  .icon:focus-visible{outline:none}
+  .icon:focus-visible .ic,.icon:active .ic{background:rgba(0,0,0,.08)}
+  .icon:focus-visible .nm,.icon:active .nm{background:var(--win-accent);color:#fff}
+  .f-empty{grid-column:1 / -1;padding:48px 0;text-align:center;font-size:13px;color:#8A8384}
+
+  /* list view */
+  .icons.list{display:block;padding:68px 12px 48px}
+  .list-head{display:none}
+  .icons.list .list-head{display:grid;grid-template-columns:38px 1fr 180px;align-items:center;height:28px;margin-bottom:4px;padding:0 10px;
+    border-bottom:1px solid rgba(0,0,0,.08);font-size:11px;font-weight:600;color:#8A8384}
+  .icons.list .icon{width:100%;flex-direction:row;gap:10px;height:40px;padding:0 10px;border-radius:8px;text-align:left}
+  .icons.list .icon:nth-of-type(odd){background:rgba(0,0,0,.025)}
+  .icons.list .icon:hover{background:rgba(0,0,0,.05)}
+  .icons.list .icon .ic{flex:none;width:28px;height:28px;padding:0;border-radius:4px;background:none}
+  .icons.list .icon img{width:28px;height:28px;max-height:none;object-fit:cover;border-radius:4px}
+  .icons.list .icon .nm{flex:1;padding:0;-webkit-line-clamp:1;background:none}
+  .icons.list .icon .kd{display:block;flex:none;width:180px;font-size:12px;line-height:16px;color:#8A8384}
+  .icons.list .icon:focus-visible,.icons.list .icon:active{background:var(--win-accent)}
+  .icons.list .icon:focus-visible .nm,.icons.list .icon:active .nm,.icons.list .icon:focus-visible .kd,.icons.list .icon:active .kd{background:none;color:#fff}
+  .icons.list .f-empty{padding:40px 0}
 
   .info-body{overflow:auto;padding:12px 16px 20px}
   .ihead{display:flex;align-items:center;gap:12px;padding:2px 0 12px}
@@ -387,9 +433,16 @@
     .socials a{font-size:24px;line-height:32px}
     .desk{padding:12px}
     .win{max-height:calc(100svh - 24px)}
-    .icons{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 12px}
-    .icon .ic{height:120px}
-    .icon img{max-height:120px}
+    .finder{min-height:min(400px,calc(100svh - 24px));border-radius:16px}
+    .toolbar{padding:0 10px 0 16px;gap:10px;height:56px}
+    .finder .nav-btns,.finder .seg{display:none}
+    .tb-search.open input{width:120px}
+    .icons{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px;padding:68px 12px 48px}
+    .icon .ic{height:112px}
+    .icon img{max-height:98px}
+    .icons.list .list-head{grid-template-columns:38px 1fr 110px}
+    .icons.list .icon .kd{width:110px}
+    .pathbar{padding:0 16px}
     .ipreview{--h:calc(100svh - 260px)}
     .vp-bar{bottom:8px;height:40px;gap:4px;padding:0 6px 0 4px;width:calc(100% - 16px)}
     .vp-t{min-width:30px;font-size:10px}
@@ -454,11 +507,24 @@
 
 <div class="desk" id="desk" aria-hidden="true">
   <section class="win finder" id="finder" role="dialog" aria-modal="true" aria-labelledby="finderTitle">
-    <header class="titlebar">
+    <header class="toolbar">
       <div class="lights"><button class="l-close" aria-label="Close folder"></button><button class="l-min" aria-label="Close folder"></button><button class="l-max" aria-label="Close folder"></button></div>
-      <h2 class="wtitle center" id="finderTitle"></h2>
+      <div class="tb-glass nav-btns">
+        <button class="tb-btn" id="fBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <button class="tb-btn" disabled aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+      <h2 class="wtitle" id="finderTitle"></h2>
+      <div class="tb-glass seg" role="group" aria-label="View">
+        <button class="tb-btn" data-view="icons" aria-pressed="true" aria-label="Icons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button>
+        <button class="tb-btn" data-view="list" aria-pressed="false" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7H20M9.5 12H20M9.5 17H20"/><path d="M4.8 7h.01M4.8 12h.01M4.8 17h.01" stroke-width="2.8"/></svg></button>
+      </div>
+      <div class="tb-glass tb-search">
+        <button class="tb-btn" id="fSearchBtn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+        <input id="fSearch" type="search" placeholder="Search" aria-label="Search in this folder" autocomplete="off" tabindex="-1">
+      </div>
     </header>
     <div class="icons" id="icons"></div>
+    <footer class="pathbar"><span class="path"><span id="finderSection"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><b id="finderPath"></b></span><span id="finderCount"></span></footer>
   </section>
   <section class="win info" id="info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <header class="titlebar">
@@ -1008,11 +1074,35 @@ let infoPlayer = null, infoGallery = null, folderOpener = null, iconOpener = nul
 /* give focus back to what opened the window without drawing a focus ring around it */
 const quietFocus = el => { if (!el) return; el.classList.add("quiet"); el.focus({ preventScroll: true }); el.addEventListener("blur", () => el.classList.remove("quiet"), { once: true }); };
 
+let finderFolder = null, finderView = "icons";
+const fSearch = $("#fSearch"), fSearchBox = fSearch.parentElement;
+function renderIcons(){
+  const q = fSearch.value.trim().toLowerCase();
+  const items = finderFolder.items.map((p, i) => ({ p, i })).filter(({ p }) => !q || p.title.toLowerCase().includes(q));
+  const box = $("#icons"), list = finderView === "list";
+  box.classList.toggle("list", list);
+  box.innerHTML = (list ? `<div class="list-head" aria-hidden="true"><span></span><span>Name</span><span>Kind</span></div>` : "") +
+    (items.length ? items.map(({ p, i }) =>
+      `<button class="icon" data-i="${i}"><span class="ic"><img src="${esc(cover(p))}" alt="" loading="lazy"></span><span class="nm">${esc(p.title)}</span><span class="kd">${esc(p.category)}</span></button>`).join("")
+      : `<p class="f-empty">No results</p>`);
+  $("#finderCount").textContent = plural(items.length);
+}
+function closeSearch(){ fSearch.value = ""; fSearchBox.classList.remove("open"); fSearch.tabIndex = -1; }
+$("#fSearchBtn").addEventListener("click", () => { fSearchBox.classList.add("open"); fSearch.tabIndex = 0; fSearch.focus(); });
+fSearch.addEventListener("input", renderIcons);
+fSearch.addEventListener("blur", () => { if (!fSearch.value) closeSearch(); });
+finder.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+  finderView = b.dataset.view;
+  finder.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderIcons();
+}));
+
 function openFolder(f, opener){
-  folderOpener = opener;
+  folderOpener = opener; finderFolder = f;
   $("#finderTitle").textContent = f.name;
-  $("#icons").innerHTML = f.items.map((p, i) =>
-    `<button class="icon" data-i="${i}"><span class="ic"><img src="${esc(cover(p))}" alt="" loading="lazy"></span><span>${esc(p.title)}</span></button>`).join("");
+  $("#finderSection").textContent = $("#work .sec-title").textContent;
+  $("#finderPath").textContent = f.name;
+  closeSearch(); renderIcons();
   $("#icons").onclick = e => { const b = e.target.closest(".icon"); if (b) openInfo(f.items[+b.dataset.i], f, b); };
   desk.classList.add("open"); desk.setAttribute("aria-hidden", "false");
   finder.classList.add("show"); main.inert = true; document.body.style.overflow = "hidden"; document.body.classList.add("desk-open");
@@ -1053,11 +1143,13 @@ function closeFolder(){
 }
 const closeTop = () => info.classList.contains("show") ? closeInfo() : closeFolder();
 
-finder.querySelectorAll(".lights button").forEach(b => b.addEventListener("click", closeFolder));   // any of the three circles closes the window
+finder.querySelectorAll(".lights button").forEach(b => b.addEventListener("click", closeFolder));
+$("#fBack").addEventListener("click", closeFolder);   // back from the folder is back to the page   // any of the three circles closes the window
 info.querySelectorAll(".lights button").forEach(b => b.addEventListener("click", closeInfo));
 desk.addEventListener("click", e => { if (e.target === desk) closeTop(); });   // empty space around the windows
 addEventListener("keydown", e => {
   if (!desk.classList.contains("open")) return;
+  if (e.key === "Escape" && e.target === fSearch && fSearch.value){ e.preventDefault(); fSearch.value = ""; renderIcons(); return; }   // first Esc clears the search
   if (e.key === "Escape"){ e.preventDefault(); closeTop(); }
   if (infoPlayer && info.classList.contains("show") && infoPlayer.key(e)){ e.preventDefault(); return; }
   if (infoGallery && e.key === "ArrowRight") infoGallery.go(infoGallery.index + 1);
