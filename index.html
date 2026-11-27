@@ -41,7 +41,7 @@
     --btn-hover:#fff;
     --ghost-bg:rgba(26,21,22,.8);
     --glow:rgba(110,11,26,.34);
-    --scrim:rgba(8,6,7,.6);
+    --scrim:rgba(8,6,7,.74);
     --win-accent:#B3263A;
     --f1:#A3313F;--f2:#7C1C2B;--f3:#5E1220;--f-edge:rgba(255,220,224,.35);
     --f-shadow:rgba(0,0,0,.5);
@@ -75,7 +75,7 @@
     --btn-hover:#432A75;
     --ghost-bg:rgba(255,255,255,.8);
     --glow:rgba(124,84,200,.16);
-    --scrim:rgba(38,22,70,.42);
+    --scrim:rgba(38,22,70,.56);
     --win-accent:#5B3A9E;
     --f1:#8C6BCB;--f2:#5F3F9F;--f3:#452A7C;--f-edge:rgba(240,232,255,.5);
     --f-shadow:rgba(46,26,84,.2);
@@ -235,9 +235,9 @@
   footer a:hover{color:var(--text)}
 
   /* WINDOWS — a Finder window for the folder, a Get Info window for the work */
-  /* the dimmed, blurred backdrop is its own layer, so the player glass is never nested inside another backdrop blur (Chrome draws seams then) */
+  /* the page behind is only dimmed, not blurred: a full-screen backdrop blur under playing video makes Chrome show layer seams as lines */
   .desk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s 200ms}
-  .desk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scrim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity 200ms var(--ease)}
+  .desk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scrim);opacity:0;transition:opacity 200ms var(--ease)}
   .desk.open{visibility:visible;pointer-events:auto;transition:none}
   .desk.open::before{opacity:1}
   .win{grid-area:1/1;display:none;flex-direction:column;max-height:calc(100svh - 48px);background:#EEE9E8;color:#1E1A1B;border-radius:12px;overflow:hidden;
