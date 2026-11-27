@@ -286,6 +286,56 @@
   .ipreview iframe,.ipreview video,.ipreview img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
   .ipreview .empty{position:absolute;inset:0;display:grid;place-items:center;color:#8A8384;padding:20px;text-align:center}
 
+  /* VIDEO PLAYER — QuickTime-style: the picture edge to edge, a liquid-glass control bar floating over it */
+  .vp{position:absolute;inset:0;background:#000;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .vp:focus-visible{outline:none}
+  .vp.idle{cursor:none}
+  .glassy{position:relative;isolation:isolate;color:#fff;
+    background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1)),rgba(26,22,24,.3);
+    -webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.04);backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.35)}
+  .glassy::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.28),transparent 46%),radial-gradient(90% 120% at 100% 120%,rgba(255,255,255,.12),transparent 50%)}
+  .vp-big{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;
+    opacity:0;transform:scale(.9);pointer-events:none;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
+  .vp.paused .vp-big{opacity:1;transform:none;pointer-events:auto}
+  .vp-big:hover{transform:scale(1.05)}
+  .vp-big.glassy{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%),rgba(18,14,16,.42)}
+  .vp-big svg{width:30px;height:30px;fill:#fff;margin-left:4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  .vp.ended .vp-big svg{margin-left:0}
+  .vp-bar{position:absolute;left:50%;bottom:14px;width:min(640px,calc(100% - 24px));height:44px;padding:0 8px 0 6px;border-radius:22px;
+    display:flex;align-items:center;gap:8px;transform:translateX(-50%);transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
+  .vp.idle .vp-bar{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+  .vp-bar button{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:background-color var(--fast) var(--ease)}
+  .vp-bar button:hover{background:rgba(255,255,255,.14)}
+  .vp-bar button:focus-visible,.vp-scrub:focus-visible,.vp-big:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  .vp-bar svg{width:18px;height:18px;fill:#fff}
+  .vp .i-pause,.vp .i-mute,.vp .i-shrink,.vp .i-replay{display:none}
+  .vp:not(.paused) .vp-play .i-play{display:none}.vp:not(.paused) .vp-play .i-pause{display:block}
+  .vp.muted .i-vol{display:none}.vp.muted .i-mute{display:block}
+  .vp.fs .i-grow{display:none}.vp.fs .i-shrink{display:block}
+  .vp.ended .vp-big .i-play{display:none}.vp.ended .vp-big .i-replay{display:block}
+  .vp-t{flex:none;min-width:36px;font:500 11px/1 var(--mono);color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;text-align:center}
+  .vp-scrub{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none;border-radius:6px}
+  .vp-scrub i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;transform-origin:left;transition:height 150ms var(--ease),margin 150ms var(--ease)}
+  .vp-track{background:rgba(255,255,255,.22)}
+  .vp-buf{background:rgba(255,255,255,.3);transform:scaleX(0)}
+  .vp-played{background:#fff;transform:scaleX(0)}
+  .vp-scrub:hover i,.vp-scrub.drag i{height:6px;margin-top:-3px}
+  .vp-knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transform:scale(0);transition:transform 150ms var(--ease)}
+  .vp-scrub:hover .vp-knob,.vp-scrub.drag .vp-knob,.vp-scrub:focus-visible .vp-knob{transform:scale(1)}
+  .vp-tip{position:absolute;bottom:30px;padding:4px 8px;border-radius:8px;font:500 11px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+    transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity 150ms var(--ease)}
+  .vp-scrub:hover .vp-tip,.vp-scrub.drag .vp-tip{opacity:1}
+  .vp-vol{display:flex;align-items:center}
+  .vp-vol input{width:0;opacity:0;margin:0;accent-color:#fff;height:4px;cursor:pointer;transition:width 220ms var(--ease),opacity 220ms var(--ease),margin 220ms var(--ease)}
+  .vp-vol:hover input,.vp-vol:focus-within input{width:64px;opacity:1;margin:0 6px 0 2px}
+  .vp-spin{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;pointer-events:none;transition:opacity 200ms}
+  .vp.wait:not(.paused) .vp-spin{opacity:1;animation:vpspin 800ms linear infinite}
+  @keyframes vpspin{to{transform:rotate(360deg)}}
+  .vp.fs{border-radius:0}
+  .vp.fs .vp-bar{bottom:28px;width:min(760px,calc(100% - 48px))}
+  @media (hover:none){.vp-vol input{display:none}}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   @media (max-width:1024px){
@@ -336,6 +386,9 @@
     .icon .ic{height:120px}
     .icon img{max-height:120px}
     .ipreview{--h:calc(100svh - 260px)}
+    .vp-bar{bottom:8px;height:40px;gap:4px;padding:0 6px 0 4px;width:calc(100% - 16px)}
+    .vp-t{min-width:30px;font-size:10px}
+    .vp-big{width:64px;height:64px;margin:-32px 0 0 -32px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -448,6 +501,15 @@ const PROJECTS = [
   { title: "Motion for Revuelt Core", category: "Motion Design", folder: "2D motion",
     description: "",
     video: { type: "vimeo", src: "https://vimeo.com/1237762770" }, thumb: "assets/img/posters/revuelt.jpg" },
+  { title: "Recarve Trailer", category: "Motion Design", folder: "2D motion",
+    description: "",
+    video: { type: "file", src: "https://media.digibug.eu/RecarveTrailer.mp4" }, thumb: "assets/img/posters/recarve-trailer.jpg" },
+  { title: "Recarve N2", category: "Motion Design", folder: "2D motion",
+    description: "",
+    video: { type: "file", src: "https://media.digibug.eu/RecarveN2.mp4" }, thumb: "assets/img/posters/recarve-n2.jpg" },
+  { title: "Revuelt Core Liquid", category: "Motion Design", folder: "2D motion",
+    description: "",
+    video: { type: "file", src: "https://media.digibug.eu/RevueltCoreLiquid.mp4" }, thumb: "assets/img/posters/revuelt-liquid.jpg" },
   { title: "Perfume Product Render", category: "Product Stills", folder: "Product stills",
     description: "",
     images: ["assets/img/perfume-1.jpg", "assets/img/perfume-2.jpg"], square: true },
@@ -714,7 +776,124 @@ function embed(v){
   const src = v.src.trim();
   if (v.type === "youtube") return `<iframe src="https://www.youtube.com/embed/${esc(ytId(src) || src)}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   if (v.type === "vimeo") return `<iframe src="https://player.vimeo.com/video/${esc(vimeoId(src) || src)}?autoplay=1&title=0&byline=0&portrait=0&badge=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  return `<video src="${esc(src)}" controls autoplay playsinline></video>`;
+  return playerHTML(src);
+}
+
+const ICO = {
+  play: `<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>`,
+  pause: `<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>`,
+  replay: `<svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7.5 6 12 10V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>`,
+  vol: `<svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18 6.1a8.4 8.4 0 0 1 0 11.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  mute: `<svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  grow: `<svg class="i-grow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V5h5M19 14v5h-5M14 5h5v5M10 19H5v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  shrink: `<svg class="i-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5v5H5M14 19v-5h5M19 10h-5V5M5 14h5v5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+function playerHTML(src){
+  return `<div class="vp paused" tabindex="0" aria-label="Video player">
+    <video src="${esc(src)}" playsinline preload="metadata"></video>
+    <span class="vp-spin" aria-hidden="true"></span>
+    <button class="vp-big glassy" aria-label="Play">${ICO.play}${ICO.replay}</button>
+    <div class="vp-bar glassy">
+      <button class="vp-play" aria-label="Play">${ICO.play}${ICO.pause}</button>
+      <span class="vp-t vp-cur">0:00</span>
+      <div class="vp-scrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i class="vp-track"></i><i class="vp-buf"></i><i class="vp-played"></i><span class="vp-knob"></span><span class="vp-tip glassy">0:00</span>
+      </div>
+      <span class="vp-t vp-rem">-0:00</span>
+      <div class="vp-vol"><button class="vp-mute" aria-label="Mute">${ICO.vol}${ICO.mute}</button><input type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
+      <button class="vp-fs" aria-label="Full screen">${ICO.grow}${ICO.shrink}</button>
+    </div>
+  </div>`;
+}
+
+function player(root, poster){
+  const q = c => root.querySelector(c);
+  const v = q("video"), scrub = q(".vp-scrub"), played = q(".vp-played"), buf = q(".vp-buf"), knob = q(".vp-knob"), tip = q(".vp-tip"),
+        cur = q(".vp-cur"), rem = q(".vp-rem"), playB = q(".vp-play"), bigB = q(".vp-big"), muteB = q(".vp-mute"), volI = q(".vp-vol input"), fsB = q(".vp-fs");
+  if (poster) v.poster = poster;
+  const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+  const clamp = x => Math.min(1, Math.max(0, x));
+  let idleT, dragging = false;
+  const wake = () => {
+    root.classList.remove("idle"); clearTimeout(idleT);
+    if (!v.paused && !dragging) idleT = setTimeout(() => root.classList.add("idle"), 2200);
+  };
+  const play = () => v.play().catch(() => {});
+  const toggle = () => { if (v.paused || v.ended) play(); else v.pause(); };
+  const state = () => {
+    root.classList.toggle("paused", v.paused); root.classList.toggle("ended", v.ended);
+    const lbl = v.ended ? "Replay" : v.paused ? "Play" : "Pause";
+    playB.setAttribute("aria-label", lbl); bigB.setAttribute("aria-label", lbl);
+    wake();
+  };
+  const time = () => {
+    const d = v.duration || 0, p = d ? v.currentTime / d : 0;
+    played.style.transform = `scaleX(${p})`; knob.style.left = `${p * 100}%`;
+    cur.textContent = fmt(v.currentTime); rem.textContent = `-${fmt(d - v.currentTime)}`;
+    scrub.setAttribute("aria-valuenow", Math.round(p * 100)); scrub.setAttribute("aria-valuetext", `${fmt(v.currentTime)} of ${fmt(d)}`);
+  };
+  const buffered = () => {
+    const d = v.duration; if (!d || !v.buffered.length) return;
+    let end = 0;
+    for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) end = Math.max(end, v.buffered.end(i));
+    buf.style.transform = `scaleX(${end / d})`;
+  };
+  const vol = () => {
+    const m = v.muted || v.volume === 0;
+    root.classList.toggle("muted", m); muteB.setAttribute("aria-label", m ? "Unmute" : "Mute");
+    volI.value = m ? 0 : v.volume;
+  };
+  ["play", "pause", "ended"].forEach(ev => v.addEventListener(ev, state));
+  v.addEventListener("timeupdate", time); v.addEventListener("loadedmetadata", time);
+  v.addEventListener("progress", buffered); v.addEventListener("timeupdate", buffered);
+  v.addEventListener("volumechange", vol);
+  v.addEventListener("waiting", () => root.classList.add("wait"));
+  ["playing", "canplay", "pause"].forEach(ev => v.addEventListener(ev, () => root.classList.remove("wait")));
+
+  playB.addEventListener("click", toggle); bigB.addEventListener("click", toggle);
+  /* tap on a touch screen first brings the controls back; a click with a mouse plays or pauses */
+  v.addEventListener("pointerup", e => { if (e.pointerType !== "mouse" && root.classList.contains("idle")) wake(); else toggle(); });
+  muteB.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted && v.volume === 0) v.volume = .6; });
+  volI.addEventListener("input", () => { v.volume = +volI.value; v.muted = v.volume === 0; });
+
+  const at = e => { const r = scrub.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width); };
+  const seek = p => { if (v.duration){ v.currentTime = p * v.duration; time(); } };
+  const hint = p => { tip.textContent = fmt(p * (v.duration || 0)); tip.style.left = `${p * 100}%`; };
+  scrub.addEventListener("pointerdown", e => { dragging = true; scrub.classList.add("drag"); try { scrub.setPointerCapture(e.pointerId); } catch (_) {} const p = at(e); hint(p); seek(p); wake(); });
+  scrub.addEventListener("pointermove", e => { const p = at(e); hint(p); if (dragging) seek(p); });
+  const drop = () => { if (!dragging) return; dragging = false; scrub.classList.remove("drag"); wake(); };
+  scrub.addEventListener("pointerup", drop); scrub.addEventListener("pointercancel", drop);
+
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const fullscreen = () => {
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+    else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone: the system player
+  };
+  fsB.addEventListener("click", fullscreen); v.addEventListener("dblclick", fullscreen);
+  const fsSync = () => { root.classList.toggle("fs", fsEl() === root); fsB.setAttribute("aria-label", fsEl() === root ? "Exit full screen" : "Full screen"); };
+  root.addEventListener("fullscreenchange", fsSync); root.addEventListener("webkitfullscreenchange", fsSync);
+
+  root.addEventListener("pointermove", wake);
+  root.addEventListener("pointerleave", () => { if (!v.paused && !dragging) root.classList.add("idle"); });
+  root.addEventListener("focusin", wake);
+
+  function key(e){
+    if (e.target.matches && e.target.matches("input, button, summary")) return false;
+    const k = e.key.toLowerCase();
+    if (k === " " || k === "k") toggle();
+    else if (k === "arrowright") v.currentTime = Math.min(v.duration || 0, v.currentTime + 5);
+    else if (k === "arrowleft") v.currentTime = Math.max(0, v.currentTime - 5);
+    else if (k === "m") v.muted = !v.muted;
+    else if (k === "f") fullscreen();
+    else return false;
+    wake(); return true;
+  }
+  vol(); time();
+  /* opening a work is a click, so sound is usually allowed; if not, start muted rather than not at all */
+  v.play().catch(() => { v.muted = true; play(); });
+  return { key };
 }
 
 function gallery(root, images, start = 0, alt = ""){
@@ -823,7 +1002,7 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 /* ---------------- windows: Finder for a folder, Get Info for a work ---------------- */
 const desk = $("#desk"), finder = $("#finder"), info = $("#info"), main = $("main");
-let infoGallery = null, folderOpener = null, iconOpener = null;
+let infoPlayer = null, infoGallery = null, folderOpener = null, iconOpener = null;
 /* give focus back to what opened the window without drawing a focus ring around it */
 const quietFocus = el => { if (!el) return; el.classList.add("quiet"); el.focus({ preventScroll: true }); el.addEventListener("blur", () => el.classList.remove("quiet"), { once: true }); };
 
@@ -849,16 +1028,19 @@ function openInfo(p, f, opener){
     <details open><summary>Details:</summary><div class="irow">Type: <b>${esc(f.name)} &gt; ${esc(p.category)}</b></div></details>
     <details open><summary>Preview:</summary><div class="ipreview ${kind}" id="preview"></div></details>`;
   const preview = $("#preview");
-  infoGallery = null;
+  infoGallery = null; infoPlayer = null;
   if (p.images && p.images.length) infoGallery = gallery(preview, p.images, 0, p.title);
   else { preview.innerHTML = embed(p.video); const fr = preview.querySelector("iframe"); if (fr) fr.title = p.title; }
+  const vp = preview.querySelector(".vp");
+  if (vp) infoPlayer = player(vp, cover(p));
   finder.classList.add("behind"); info.classList.add("show");
-  info.querySelector(".l-close").focus();
+  (vp || info.querySelector(".l-close")).focus({ preventScroll: true });
 }
 
 function closeInfo(){
   info.classList.remove("show"); finder.classList.remove("behind");
-  $("#infoBody").innerHTML = ""; infoGallery = null;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  $("#infoBody").innerHTML = ""; infoGallery = null; infoPlayer = null;
   quietFocus(iconOpener);
 }
 function closeFolder(){
@@ -875,11 +1057,12 @@ desk.addEventListener("click", e => { if (e.target === desk) closeTop(); });   /
 addEventListener("keydown", e => {
   if (!desk.classList.contains("open")) return;
   if (e.key === "Escape"){ e.preventDefault(); closeTop(); }
+  if (infoPlayer && info.classList.contains("show") && infoPlayer.key(e)){ e.preventDefault(); return; }
   if (infoGallery && e.key === "ArrowRight") infoGallery.go(infoGallery.index + 1);
   if (infoGallery && e.key === "ArrowLeft") infoGallery.go(infoGallery.index - 1);
   if (e.key === "Tab"){   // keep focus inside the top window
     const win = info.classList.contains("show") ? info : finder;
-    const f = [...win.querySelectorAll("button, summary, iframe, video")].filter(el => el.offsetParent);
+    const f = [...win.querySelectorAll("button, summary, iframe, input, [tabindex='0']")].filter(el => el.offsetParent);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (!win.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
