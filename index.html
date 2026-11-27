@@ -333,6 +333,42 @@
   .ipreview iframe,.ipreview video,.ipreview img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
   .ipreview .empty{position:absolute;inset:0;display:grid;place-items:center;color:#8A8384;padding:20px;text-align:center}
 
+  /* WINDOWS IN THE DARK THEME — the same Finder in macOS dark appearance, tinted toward the site's wine neutrals */
+  :root:not([data-theme="light"]) .win{background:#1F1A1B;color:#EDE6E4;box-shadow:0 0 0 .5px rgba(0,0,0,.8),inset 0 0 0 .5px rgba(255,255,255,.14),0 32px 80px rgba(0,0,0,.7)}
+  :root:not([data-theme="light"]) .finder,:root:not([data-theme="light"]) .info,:root:not([data-theme="light"]) .icons,:root:not([data-theme="light"]) .info-body{background:#1F1A1B}
+  :root:not([data-theme="light"]) .finder.behind{filter:brightness(.78)}
+  :root:not([data-theme="light"]) .toolbar{background:linear-gradient(#1F1A1B 35%,rgba(31,26,27,.85) 70%,rgba(31,26,27,0))}
+  :root:not([data-theme="light"]) .tb-glass{background:rgba(60,53,55,.62);box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 2px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+  :root:not([data-theme="light"]) .tb-btn{color:#D9D0CE}
+  :root:not([data-theme="light"]) .tb-btn:hover:not(:disabled){background:rgba(255,255,255,.08)}
+  :root:not([data-theme="light"]) .tb-btn:disabled{color:#5C5355}
+  :root:not([data-theme="light"]) .tb-btn[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
+  :root:not([data-theme="light"]) .wtitle,:root:not([data-theme="light"]) .toolbar .wtitle{color:#F0E9E7}
+  :root:not([data-theme="light"]) .tb-search input{color:#F0E9E7}
+  :root:not([data-theme="light"]) .tb-search input::placeholder{color:#8C8280}
+  :root:not([data-theme="light"]) .pathbar{color:#8C8280;background:linear-gradient(rgba(31,26,27,0),#1F1A1B 45%)}
+  :root:not([data-theme="light"]) .pathbar b{color:#D9D0CE}
+  :root:not([data-theme="light"]) .icon .nm{color:#EDE6E4}
+  :root:not([data-theme="light"]) .icon img{box-shadow:0 1px 3px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.1)}
+  :root:not([data-theme="light"]) .icon:hover .ic{background:rgba(255,255,255,.06)}
+  :root:not([data-theme="light"]) .icon:focus-visible .ic,:root:not([data-theme="light"]) .icon:active .ic{background:rgba(255,255,255,.1)}
+  :root:not([data-theme="light"]) .icon.quiet .nm{color:#EDE6E4!important}
+  :root:not([data-theme="light"]) .icon.quiet .kd{color:#8C8280!important}
+  :root:not([data-theme="light"]) .f-empty{color:#8C8280}
+  :root:not([data-theme="light"]) .icons.list .list-head{border-bottom-color:rgba(255,255,255,.08);color:#8C8280}
+  :root:not([data-theme="light"]) .icons.list .icon:nth-of-type(odd){background:rgba(255,255,255,.03)}
+  :root:not([data-theme="light"]) .icons.list .icon:hover{background:rgba(255,255,255,.07)}
+  :root:not([data-theme="light"]) .icons.list .icon .kd{color:#8C8280}
+  :root:not([data-theme="light"]) .icons.list .icon:focus-visible,:root:not([data-theme="light"]) .icons.list .icon:active{background:var(--win-accent)}
+  :root:not([data-theme="light"]) .icons.list .icon:focus-visible .kd,:root:not([data-theme="light"]) .icons.list .icon:active .kd{color:#fff}
+  :root:not([data-theme="light"]) .ihead b{color:#F0E9E7}
+  :root:not([data-theme="light"]) .ihead span{color:#8C8280}
+  :root:not([data-theme="light"]) .ihead img{box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
+  :root:not([data-theme="light"]) .idesc{background:#2A2425;color:#B3AAA8}
+  :root:not([data-theme="light"]) .irows{background:#2A2425}
+  :root:not([data-theme="light"]) .irows div+div{border-top-color:rgba(255,255,255,.07)}
+  :root:not([data-theme="light"]) .irows dt{color:#8C8280}
+  :root:not([data-theme="light"]) .irows dd{color:#F0E9E7}
   /* VIDEO PLAYER — QuickTime-style: the picture edge to edge, a liquid-glass control bar floating over it */
   .vp{position:absolute;inset:0;background:#000;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   .vp:focus-visible{outline:none}
