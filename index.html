@@ -250,9 +250,8 @@
   .win.show{display:flex}
   @keyframes winIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
   .finder{width:min(880px,100%)}
-  .info{width:min(var(--w,780px),100%);z-index:1}
+  .info{position:relative;width:min(var(--w,780px),100%);z-index:1;border-radius:18px;background:#fff}
   .finder.behind{filter:brightness(.9)}
-  .titlebar{position:relative;display:flex;align-items:center;gap:16px;height:40px;padding:0 12px;flex:none;border-bottom:1px solid rgba(0,0,0,.14);background:linear-gradient(#F3EFEE,#E9E4E3)}
   .lights{display:flex;align-items:center;gap:8px;flex:none}
   .lights>*{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2)}
   .lights button{position:relative;cursor:pointer;transition:filter var(--fast) var(--ease)}
@@ -261,7 +260,6 @@
   .lights button:focus-visible{outline:2px solid var(--win-accent);outline-offset:2px}
   .l-close{background:#FF5F57}.l-min{background:#FEBC2E}.l-max{background:#28C840}
   .wtitle{min-width:0;font-size:13px;line-height:18px;font-weight:600;color:#2B2627;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wtitle.center{position:absolute;left:88px;right:88px;text-align:center}
 
   /* FINDER — macOS 26: one white surface, the toolbar floats over the content as glass capsules, no sidebar */
   .finder{position:relative;width:min(900px,100%);min-height:min(440px,calc(100svh - 48px));border-radius:18px;background:#fff}
@@ -276,7 +274,7 @@
   .tb-btn:disabled{color:#C4BEBF;cursor:default}
   .tb-btn[aria-pressed="true"]{background:rgba(0,0,0,.09);color:#1E1A1B}
   .tb-btn:focus-visible{outline:2px solid var(--win-accent);outline-offset:1px}
-  .finder .wtitle{flex:1;font-size:15px;line-height:20px;font-weight:600;color:#1E1A1B}
+  .toolbar .wtitle{flex:1;font-size:15px;line-height:20px;font-weight:600;color:#1E1A1B}
   .tb-search input{width:0;height:32px;padding:0;border:0;outline:0;background:none;font:400 13px/18px var(--sans);color:#1E1A1B;transition:width 250ms var(--ease),padding 250ms var(--ease)}
   .tb-search.open input{width:168px;padding:0 12px 0 0}
   .tb-search input::placeholder{color:#8A8384}
@@ -317,12 +315,12 @@
   .icons.list .icon:focus-visible .nm,.icons.list .icon:active .nm,.icons.list .icon:focus-visible .kd,.icons.list .icon:active .kd{background:none;color:#fff}
   .icons.list .f-empty{padding:40px 0}
 
-  .info-body{overflow:auto;padding:12px 16px 20px}
+  .info-body{flex:1;min-height:0;overflow:auto;padding:72px 20px 20px;background:#fff}
   .ihead{display:flex;align-items:center;gap:12px;padding:2px 0 12px}
   .ihead img{width:48px;height:48px;object-fit:cover;border-radius:2px;flex:none}
   .ihead b{display:block;font-size:14px;line-height:18px;font-weight:700}
   .ihead span{display:block;font-size:13px;line-height:18px;font-weight:600;color:#3A3435}
-  .idesc{margin:0 -4px 8px;padding:6px 8px;background:#fff;font-size:14px;line-height:20px;color:#6E6667}
+  .idesc{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#F6F3F3;font-size:14px;line-height:20px;color:#6E6667}
   .info details{margin-top:4px}
   .info summary{display:flex;align-items:center;gap:6px;padding:4px 0;font-weight:600;cursor:pointer;list-style:none;border-radius:4px}
   .info summary::-webkit-details-marker{display:none}
@@ -331,7 +329,7 @@
   .info summary:focus-visible{outline:2px solid var(--win-accent);outline-offset:2px}
   .irow{padding:4px 0 4px 18px}
   .irow b{font-weight:600}
-  .ipreview{--h:calc(100svh - 330px);position:relative;width:min(100%,calc(var(--h) * 16 / 9));aspect-ratio:16/9;margin:10px auto 0;border-radius:10px;overflow:hidden;background:#000}
+  .ipreview{--h:calc(100svh - 360px);position:relative;width:min(100%,calc(var(--h) * 16 / 9));aspect-ratio:16/9;margin:10px auto 0;border-radius:12px;overflow:hidden;background:#000}
   .ipreview.square{width:min(100%,var(--h));aspect-ratio:1/1}
   .ipreview.vertical{width:min(100%,calc(var(--h) * 9 / 16));aspect-ratio:9/16}
   .ipreview iframe,.ipreview video,.ipreview img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
@@ -443,7 +441,9 @@
     .icons.list .list-head{grid-template-columns:38px 1fr 110px}
     .icons.list .icon .kd{width:110px}
     .pathbar{padding:0 16px}
-    .ipreview{--h:calc(100svh - 260px)}
+    .ipreview{--h:calc(100svh - 290px)}
+    .info-body{padding:68px 14px 16px}
+    .info{border-radius:16px}
     .vp-bar{bottom:8px;height:40px;gap:4px;padding:0 6px 0 4px;width:calc(100% - 16px)}
     .vp-t{min-width:30px;font-size:10px}
     .vp-big{width:64px;height:64px;margin:-32px 0 0 -32px}
@@ -527,8 +527,9 @@
     <footer class="pathbar"><span class="path"><span id="finderSection"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><b id="finderPath"></b></span><span id="finderCount"></span></footer>
   </section>
   <section class="win info" id="info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-    <header class="titlebar">
+    <header class="toolbar">
       <div class="lights"><button class="l-close" aria-label="Close"></button><button class="l-min" aria-label="Close"></button><button class="l-max" aria-label="Close"></button></div>
+      <div class="tb-glass"><button class="tb-btn" id="iBack" aria-label="Back to folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button></div>
       <h2 class="wtitle" id="infoTitle"></h2>
     </header>
     <div class="info-body" id="infoBody"></div>
@@ -1146,6 +1147,7 @@ const closeTop = () => info.classList.contains("show") ? closeInfo() : closeFold
 finder.querySelectorAll(".lights button").forEach(b => b.addEventListener("click", closeFolder));
 $("#fBack").addEventListener("click", closeFolder);   // back from the folder is back to the page   // any of the three circles closes the window
 info.querySelectorAll(".lights button").forEach(b => b.addEventListener("click", closeInfo));
+$("#iBack").addEventListener("click", closeInfo);   // back to the folder it came from
 desk.addEventListener("click", e => { if (e.target === desk) closeTop(); });   // empty space around the windows
 addEventListener("keydown", e => {
   if (!desk.classList.contains("open")) return;
