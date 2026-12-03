@@ -220,7 +220,7 @@
   .about .body{grid-column:6 / -1}
   .about p{font-size:32px;line-height:44px;letter-spacing:-.02em;max-width:30ch;text-wrap:pretty}
   .tools{display:flex;flex-wrap:wrap;margin-top:48px;list-style:none;font:400 13px/20px var(--mono);color:var(--muted)}
-  .tools{margin-left:-28px;overflow:hidden}   /* every item carries its slash; the one that starts a line hides in this margin */
+  .tools{margin-left:-28px;clip-path:inset(0 0 0 28px)}   /* every item carries its slash; the one that starts a line falls in the clipped 28px */
   .tools li::before{content:"/";display:inline-block;width:28px;text-align:center;color:var(--line-strong)}
 
   /* CONTACT — the quiet ending, lit from below like the hero */
